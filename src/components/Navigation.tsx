@@ -13,18 +13,18 @@ export function Navigation() {
           toggle.current?.focus()
         }
       }}>
-      <a href="#home" aria-label={profile.name + ", " + labels.home} onClick={() => setOpen(false)}
-        className="text-2xl font-extrabold tracking-tighter">
+      <a href="#home" aria-label={profile.initials + ". " + profile.name + ", " + labels.home} onClick={() => setOpen(false)}
+        className="inline-flex min-h-11 min-w-11 items-center text-2xl font-extrabold tracking-tighter">
         {profile.initials}<span className="text-accent">.</span>
       </a>
       <button ref={toggle} type="button" className="text-link lg:hidden"
         aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>
-        {open ? labels.close + " ×" : labels.menu + " ☰"}
+        {open ? labels.close : labels.menu}<span aria-hidden="true">{open ? "×" : "☰"}</span>
       </button>
-      <nav id="navigation" aria-label="Main" onClick={() => setOpen(false)}
+      <nav id="navigation" aria-label="Main"
         className={`${open ? 'flex' : 'hidden'} w-full flex-col pt-4 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-7 lg:pt-0`}>
         {Object.entries(sections).map(([id, title]) => (
-          <a key={id} className="text-link" href={'#' + id}>{title}</a>
+          <a key={id} onClick={() => setOpen(false)} className="text-link" href={'#' + id}>{title}</a>
         ))}
       </nav>
     </header>

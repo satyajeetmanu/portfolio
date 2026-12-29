@@ -1,9 +1,9 @@
-﻿export const profile = {
+export const profile = {
   name: 'Satyajeet Gaurav',
   initials: 'SG',
   role: 'Full-Stack & GenAI Engineer',
   intro: 'I build enterprise telecom software at TCS, from service monitoring dashboards to a GenAI assistant that answers questions about service orders.',
-  photo: '/profile.png',
+  photo: '/profile.webp',
   resume: '/Satyajeet-Gaurav-Resume.pdf',
   email: 'satyajeetgaurav22@gmail.com',
   github: 'https://github.com/satyajeetmanu',
@@ -15,9 +15,9 @@
 }
 
 export const sections = {
-  projects: 'Projects',
   about: 'About',
   experience: 'Experience',
+  projects: 'Projects',
   achievements: 'Achievements',
   skills: 'Technical skills',
   resume: 'Resume',
@@ -25,7 +25,14 @@ export const sections = {
 }
 
 export const labels = {
+  skip: 'Skip to content',
   projects: 'View projects',
+  work: 'View experience',
+  highlights: 'Work highlights',
+  emptyProjects: 'No public projects yet.',
+  features: 'Key features',
+  architecture: 'Architecture',
+  demo: 'Live demo',
   download: 'Download resume',
   details: 'Engineering details',
   github: 'GitHub',
@@ -36,7 +43,20 @@ export const labels = {
   close: 'Close',
 }
 
-export const projects = [
+export type Project = {
+  title: string
+  screenshot?: { src: string; alt: string }
+  problem: string
+  features: readonly string[]
+  techStack: readonly string[]
+  architecture?: string
+  githubUrl?: string
+  demoUrl?: string
+}
+
+export const projects: readonly Project[] = []
+
+export const workHighlights = [
   {
     title: 'GenAI service activation chatbot',
     summary: 'I built an assistant that turns plain-language requests into validated database queries. Users can find service orders and refine their search with follow-up questions.',

@@ -1,4 +1,4 @@
-﻿@import '@fontsource-variable/manrope/index.css';
+@import '@fontsource-variable/manrope/index.css';
 
 @tailwind base;
 @tailwind components;
@@ -6,7 +6,8 @@
 
 @layer base {
   html { color-scheme: dark; }
-  body { @apply bg-ink text-paper antialiased; }
+  body { @apply bg-ink text-paper antialiased [overflow-wrap:anywhere]; }
+  [tabindex="-1"]:focus { outline: none; }
   ::selection { @apply bg-accent text-ink; }
   :focus-visible { @apply outline outline-2 outline-offset-4 outline-accent; }
   @media (prefers-reduced-motion: no-preference) {
