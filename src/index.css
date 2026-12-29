@@ -1,15 +1,19 @@
+﻿@import '@fontsource-variable/manrope/index.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply min-h-screen bg-ink text-gray-100 antialiased;
-    color-scheme: dark;
-    background-image: radial-gradient(ellipse at 80% 15%, #213447, transparent 55%);
+  html { color-scheme: dark; }
+  body { @apply bg-ink text-paper antialiased; }
+  ::selection { @apply bg-accent text-ink; }
+  :focus-visible { @apply outline outline-2 outline-offset-4 outline-accent; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
   }
+}
 
-  a:focus-visible {
-    @apply outline outline-2 outline-offset-4 outline-accent;
-  }
+@layer components {
+  .text-link { @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted hover:text-paper motion-safe:transition-colors; }
 }

@@ -1,17 +1,19 @@
-﻿import { githubUrl } from './data/portfolio'
+﻿import { MotionConfig } from 'motion/react'
+import { Navigation } from './components/Navigation'
+import { labels, profile } from './data/portfolio'
 import { Home } from './pages/Home'
 
 export function App() {
   return (
-    <div id="home" className="mx-auto max-w-[1088px] px-6">
-      <header className="flex items-center justify-between border-b border-line py-6">
-        <a href="#home" className="text-lg font-bold tracking-tight">SG.</a>
-        <a href={githubUrl} className="text-accent underline underline-offset-4">GitHub</a>
-      </header>
-      <Home />
-      <footer className="border-t border-line py-6 text-sm text-muted">
-        Satyajeet Gaurav · Personal Portfolio
-      </footer>
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div id="home" className="mx-auto w-[88%] max-w-[1180px]">
+        <Navigation />
+        <Home />
+        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-line py-7 text-sm text-muted">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <a className="text-link" href="#home">{labels.top} ↑</a>
+        </footer>
+      </div>
+    </MotionConfig>
   )
 }

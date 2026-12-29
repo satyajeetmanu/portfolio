@@ -1,13 +1,17 @@
-/** @type {import('tailwindcss').Config} */
+﻿/** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Manrope Variable', 'sans-serif'],
+      },
       colors: {
-        ink: '#10141c',
-        accent: '#8be6c3',
-        muted: '#adb8ca',
-        line: '#2c3544',
+        ink: '#101114',
+        paper: '#f4f3ef',
+        accent: '#accbff',
+        muted: '#adb1bb',
+        line: '#303137',
       },
     },
   },
